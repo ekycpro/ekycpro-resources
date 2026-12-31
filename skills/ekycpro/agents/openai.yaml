@@ -1,0 +1,7 @@
+interface:
+  display_name: "eKYC Pro"
+  short_description: "eKYC Pro · Single and combo checks"
+  default_prompt: "请用 $ekycpro 完成以下检测并返回结果和扣费明细。用 eKYC Pro 查这个手机号是否注册了 WhatsApp。"
+
+policy:
+  allow_implicit_invocation: true

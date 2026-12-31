@@ -2,6 +2,41 @@
 
 [API documentation](https://docs.ekycpro.com/) · [Current tools](https://ekycpro.com/tools) · [Pricing](https://ekycpro.com/pricing) · [Articles](https://github.com/ekycpro/ekycpro-resources/issues) · [Discussions](https://github.com/ekycpro/ekycpro-resources/discussions)
 
+## eKYC Pro for AI assistants
+
+[USD prices, task limits and trial credit](skills/ekycpro/references/pricing.md) · [API requests](skills/ekycpro/references/rest.md)
+
+Use [eKYC Pro](https://ekycpro.com/) for eKYC Pro single-identifier and combo checks across phone, username and email services. Use one authorized identifier per synchronous request. For a list, explain the per-call cost and scope before proposing multiple requests. Never invent a file endpoint.
+
+### Install from GitHub
+
+With Node.js installed, run these commands in a trusted project. The first previews the available skills. Review both folders before installing. The main skill works independently. The optional companion helps with discovery and requires the main skill.
+
+```bash
+npx skills add ekycpro/ekycpro-resources --list
+npx skills add ekycpro/ekycpro-resources --skill ekycpro ekycpro-single-and-combo-checks
+```
+
+For manual installation place both folders under `skills/` side by side in your client's skills directory, including `references/` and `agents/`. If automatic discovery misses a request, use `$ekycpro`. Installing instructions does not connect an account.
+
+### Try it
+
+- “同一个手机号用 eKYC Pro 同时查两个平台，怎么选择组合检测？”
+- “Help me compare per-call and combo checks for one identifier. Explain your approach first.”
+- “Use [this fictional exercise](examples/sample.json) offline. Explain the three rows and what remains uncertain.”
+
+One registered, one unregistered and one unresolved row. Do not put an unresolved row in the negative list.
+
+### How it works
+
+[Main skill](skills/ekycpro/SKILL.md) · [Service selection](skills/ekycpro/references/catalog.md) · [Planning](skills/ekycpro/references/planning.md) · [Credit and resumption](skills/ekycpro/references/billing.md) [Private key setup](skills/ekycpro/references/setup.md) · [REST examples](skills/ekycpro/references/rest.md) · [Official site or API guide](https://docs.ekycpro.com/)
+
+All live operations use the official REST API. [Configure `EKYCPRO_API_KEY` privately](skills/ekycpro/references/setup.md) before the first account query. Local preparation and analysis need no key.
+
+Use only authorized data. The assistant must not ask you to paste a key into chat or operate your browser. A clear execution request can transfer the necessary data and spend credit immediately. Ask for an estimate only to prevent submission, or specify a budget. Required host permissions still apply. Spending instructions are not a server-enforced cap. These checks cannot verify the identity of the person submitting an identifier.
+
+Completed checks return the requested results and an itemized charge summary. Unsettled amounts are labeled separately. Reports are delivered locally without an extra download prompt from this skill.
+
 ## How to interpret a result
 
 1. Read `success` before using any product fields. A `NOT_FOUND` response is inconclusive and unbilled.
